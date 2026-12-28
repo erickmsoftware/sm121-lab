@@ -1,0 +1,23 @@
+[project]
+name = "sm121-lab"
+version = "0.1.0"
+description = "Reproducible Blackwell SM120/SM121 (GB10 / DGX Spark) microbenchmarks, NVMe offload stall profiling, and 0-ULP determinism harnesses."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Erick Murillo" }]
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch>=2.4"]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

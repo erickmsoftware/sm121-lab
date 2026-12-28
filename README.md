@@ -1,0 +1,107 @@
+# sm121-lab
+
+Reproducible microbenchmarks, NVMe offload stall profiling, and `0-ULP` determinism harnesses for **Blackwell `SM120`/`SM121`** (NVIDIA GB10 / DGX Spark, RTX 50-series) and switchless ConnectX-7 RoCE inference labs.
+
+All numbers below are generated directly from [`results/gb10_sm121_baseline.json`](results/gb10_sm121_baseline.json) on real hardware — no synthetic estimates, no cherry-picked arms.
+
+---
+
+## Hardware Testbed
+
+- **Primary Build & Microbenchmark Node (`gb10`, standalone):**
+  - GPU: `NVIDIA GB10` (`SM121`, compute capability `12.1`)
+  - CPU / Memory: `20` ARM64 cores, `121.86 GiB` unified memory
+  - Software: Linux `7.3.6-47-omarchy` (`aarch64`), driver `620.85.02`, CUDA toolkit `13.4` (`V13.4.92`), PyTorch `2.14.1+cu130` (`CUDA 13.0` wheel)
+  - Storage: `nvme0n1` (`931.51 GiB`, `ESL01TBTLCZ-27J2-TYN`, `16.0 GT/s PCIe x4` = **Gen4 x4**)
+  - Network HCAs: `rocep1s0f0`, `rocep1s0f1`, `roceP2p1s0f0`, `roceP2p1s0f1` (ConnectX-7 RoCE)
+- **3-Node Serving Cluster (`tp3-triangle`):** 3× ASUS Ascent GX10 (`GB10` / `SM121`, switchless ConnectX-7 RoCE, PCIe Gen4 NVMe)
+
+---
+
+## Measured GB10 (`SM121`) Baseline
+
+Captured directly from [`results/gb10_sm121_baseline.json`](results/gb10_sm121_baseline.json) (`warmup=20`, `iters=50`, CUDA events).
+
+### STREAM Bandwidth (`float32`)
+
+| Size (MiB) | Copy (GiB/s) | Copy med (ms) | Triad (GiB/s) | Triad med (ms) |
+|---:|---:|---:|---:|---:|
+| 64 | 217.56 | 0.5745 | 219.24 | 0.8552 |
+| 256 | **221.86** | 2.2537 | **220.98** | 3.3940 |
+| 1024 | 198.60 | 10.0705 | 217.36 | 13.8019 |
+
+### Dense GEMM (`torch.mm`)
+
+| Dtype | M | K | N | Median (ms) | TFLOPS | Eff. BW (GiB/s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `bf16` | 1 | 4096 | 4096 | 0.1413 | 0.24 | 221.25 |
+| `bf16` | 4 | 4096 | 4096 | 0.1373 | 0.98 | **228.08** |
+| `bf16` | 16 | 4096 | 4096 | 0.1455 | 3.69 | 216.52 |
+| `bf16` | 1024 | 4096 | 4096 | 0.3349 | **102.59** | 139.96 |
+| `bf16` | 4096 | 4096 | 4096 | 1.6885 | 81.40 | 55.52 |
+| `bf16` | 16 | 2048 | 7168 | 0.1301 | 3.61 | 212.27 |
+| `bf16` | 1024 | 2048 | 7168 | 0.3492 | 86.10 | 128.64 |
+| `fp16` | 1 | 4096 | 4096 | 0.1424 | 0.24 | 219.61 |
+| `fp16` | 4 | 4096 | 4096 | 0.1382 | 0.97 | 226.55 |
+| `fp16` | 16 | 4096 | 4096 | 0.1434 | 3.74 | 219.64 |
+| `fp16` | 1024 | 4096 | 4096 | 0.3431 | **100.14** | 136.61 |
+| `fp16` | 4096 | 4096 | 4096 | 1.8939 | 72.57 | 49.50 |
+| `fp16` | 16 | 2048 | 7168 | 0.1305 | 3.60 | 211.56 |
+| `fp16` | 1024 | 2048 | 7168 | 0.4126 | 72.86 | 108.86 |
+
+### CUDA Graph Launch Overhead (64-op chain) & Determinism Self-Test
+
+- Eager median: **`204.11 µs`** → CUDA Graph replay median: **`52.43 µs`** (**`3.89×` faster**)
+- Repeat `0-ULP` check (`bf16` matmul): **`true`** (`max_ulp = 0`)
+- Batch invariance (`c1` / `c4` / `c16` row-0 SHA-256): **`true`** (`9ff4ccf68ac03d15...`)
+
+---
+
+## Multi-Node Lab Case Study (3× GX10, DeepSeek-V4.1-Flash-1214)
+
+Using the same unconfounded-control and `/proc/diskstats` NVMe-stall methodology in this repo on `tp3-triangle` (`KV 4.91 GiB`, `dgx-spark-memory-saver 0.4.2`, `TinyERC4`):
+
+- **4-Arm Speculative Decoding Ablation:** A 5,200-line top-2 tree verification stack looked like `+4.01%` against an older baseline, but a 4-arm control proved it was **net negative (`-3.19%` median vs. `TREE=0`)** on top of one 2-file (`+289/-13`) exact per-tile top-2 fix in the MXFP8 DSpark Markov draft head (**`+9.10%` med / `+9.80%` mean** 10-point decode pct-sum at `+3.3–3.7 µs/call`, `0-ULP`). Submitted as [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529).
+- **NVMe Offload Stall Reduction (Gen4 NVMe):** Snapshotting `/proc/diskstats` during decode exposed `~21.4 s`/node of cumulative `nvme0n1` read wait at default auto-sized Engram row cache (`262,144` rows/table). Raising `SPARK_DS41F_ENGRAM_CACHE_ROWS=1048576` (`+0.40 GiB`/rank) cut decode NVMe read wait by **`-80%`** (`~21.4 s → ~4.2 s`/node) and hit **`3,664.6` agg tok/s** (`10/10` points green).
+
+---
+
+## Quickstart
+
+```bash
+# Unit tests (CPU-only, no GPU needed)
+uv run --with pytest pytest -v
+
+# Collect host / GPU / PCIe Gen4-vs-Gen5 NVMe / RoCE HCA specs
+uv run python benchmarks/system_info.py --out results/system_info.json
+
+# Run STREAM, dense GEMM, and CUDA Graph overhead benchmarks on GPU
+uv run python benchmarks/gpu_bandwidth_gemm.py --warmup 20 --iters 50 --out results/gpu_bandwidth_gemm.json
+
+# Verify 0-ULP repeat determinism and c1/c4/c16 batch invariance
+uv run python benchmarks/determinism_check.py --self-test
+
+# Profile NVMe read/write IOPS and wait time around any workload
+uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme_probe.json -- <command>
+```
+
+---
+
+## Upstream Contributions
+
+| Status | Repository / PR | Summary |
+|---|---|---|
+| Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Decline producer-less/consumer-less pipelines in `RoleBasedScheduler` (`#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
+| Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Match thread index dtype in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` (`#5455`; `18` pass; GB10 `max_abs_diff = 0.0`). |
+| Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Add `"memory"` clobbers to 16 CUDA barrier/fence inline `asm volatile` wrappers in `barrier.h` (SM90+ gated; `5/5` pass on GB10). |
+| Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Exact per-tile top-2 in MXFP8 DSpark Markov draft head (`+9.10%` med / `+9.80%` mean 10-pt decode pct-sum, `0-ULP`). |
+| Merged Credit | `christopherowen/spark-ds41f` (`36c413a2c`) | `doctor --download` resilience (`#1430`) and TP3 16K prefill enablement (`#1452`). |
+| Issue / RCA | [`christopherowen/Sonar#2`](https://github.com/christopherowen/Sonar/issues/2) | Dual-reasoning SSE hash false positive in `sonar/matrix.py:526-544`. |
+
+---
+
+## Consulting, Hardware Loans & Sponsorships
+
+For fixed-scope 1–2 week `SM120`/`SM121` kernel & multi-node RoCE sprints, Gen4 vs. Gen5 NVMe scaling studies, or team sponsorships, open a thread in [**GitHub Discussions**](https://github.com/erickmsoftware/erickmsoftware/discussions).
+
+MIT Licensed — see [`LICENSE`](LICENSE).

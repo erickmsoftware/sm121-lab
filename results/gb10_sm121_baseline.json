@@ -1,0 +1,260 @@
+{
+  "system_info": {
+    "schema_version": 1,
+    "collected_at": "2026-12-28T08:25:07.162454+00:00",
+    "platform": {
+      "system": "Linux",
+      "release": "7.3.6-47-omarchy",
+      "machine": "aarch64",
+      "python": "3.12.13",
+      "cpu_count": 20,
+      "mem_total_gib": 121.86
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GB10",
+        "compute_cap": "12.1",
+        "driver_version": "620.85.02",
+        "memory_total": "[N/A]"
+      }
+    ],
+    "cuda_toolkit": "release 13.4, V13.4.92",
+    "nvme_devices": [
+      {
+        "name": "nvme0n1",
+        "model": "ESL01TBTLCZ-27J2-TYN",
+        "size_gib": 931.51,
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "4"
+      }
+    ],
+    "roce_hcas": [
+      "rocep1s0f0",
+      "rocep1s0f1",
+      "roceP2p1s0f0",
+      "roceP2p1s0f1"
+    ]
+  },
+  "gpu_bandwidth_gemm": {
+    "schema_version": 1,
+    "collected_at": "2026-12-28T08:25:07.797867+00:00",
+    "device": "NVIDIA GB10",
+    "compute_cap": [
+      12,
+      1
+    ],
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "warmup": 20,
+    "iters": 50,
+    "stream": [
+      {
+        "size_mib": 64,
+        "copy_median_ms": 0.574544,
+        "copy_p90_ms": 0.593856,
+        "copy_gibs": 217.56,
+        "triad_median_ms": 0.855216,
+        "triad_p90_ms": 0.874432,
+        "triad_gibs": 219.24
+      },
+      {
+        "size_mib": 256,
+        "copy_median_ms": 2.25368,
+        "copy_p90_ms": 2.396928,
+        "copy_gibs": 221.86,
+        "triad_median_ms": 3.394032,
+        "triad_p90_ms": 3.554304,
+        "triad_gibs": 220.98
+      },
+      {
+        "size_mib": 1024,
+        "copy_median_ms": 10.070544,
+        "copy_p90_ms": 10.312832,
+        "copy_gibs": 198.6,
+        "triad_median_ms": 13.80192,
+        "triad_p90_ms": 14.645472,
+        "triad_gibs": 217.36
+      }
+    ],
+    "gemm": [
+      {
+        "dtype": "bf16",
+        "m": 1,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.141312,
+        "p90_ms": 0.14656,
+        "tflops": 0.24,
+        "eff_gibs": 221.25
+      },
+      {
+        "dtype": "bf16",
+        "m": 4,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.13728,
+        "p90_ms": 0.14112,
+        "tflops": 0.98,
+        "eff_gibs": 228.08
+      },
+      {
+        "dtype": "bf16",
+        "m": 16,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.145456,
+        "p90_ms": 0.183808,
+        "tflops": 3.69,
+        "eff_gibs": 216.52
+      },
+      {
+        "dtype": "bf16",
+        "m": 1024,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.334928,
+        "p90_ms": 0.337696,
+        "tflops": 102.59,
+        "eff_gibs": 139.96
+      },
+      {
+        "dtype": "bf16",
+        "m": 4096,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 1.68848,
+        "p90_ms": 2.124544,
+        "tflops": 81.4,
+        "eff_gibs": 55.52
+      },
+      {
+        "dtype": "bf16",
+        "m": 16,
+        "k": 2048,
+        "n": 7168,
+        "median_ms": 0.130112,
+        "p90_ms": 0.20576,
+        "tflops": 3.61,
+        "eff_gibs": 212.27
+      },
+      {
+        "dtype": "bf16",
+        "m": 1024,
+        "k": 2048,
+        "n": 7168,
+        "median_ms": 0.3492,
+        "p90_ms": 0.363008,
+        "tflops": 86.1,
+        "eff_gibs": 128.64
+      },
+      {
+        "dtype": "fp16",
+        "m": 1,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.142368,
+        "p90_ms": 0.146464,
+        "tflops": 0.24,
+        "eff_gibs": 219.61
+      },
+      {
+        "dtype": "fp16",
+        "m": 4,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.138208,
+        "p90_ms": 0.141696,
+        "tflops": 0.97,
+        "eff_gibs": 226.55
+      },
+      {
+        "dtype": "fp16",
+        "m": 16,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.143392,
+        "p90_ms": 0.169056,
+        "tflops": 3.74,
+        "eff_gibs": 219.64
+      },
+      {
+        "dtype": "fp16",
+        "m": 1024,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 0.34312,
+        "p90_ms": 0.372096,
+        "tflops": 100.14,
+        "eff_gibs": 136.61
+      },
+      {
+        "dtype": "fp16",
+        "m": 4096,
+        "k": 4096,
+        "n": 4096,
+        "median_ms": 1.893888,
+        "p90_ms": 2.395232,
+        "tflops": 72.57,
+        "eff_gibs": 49.5
+      },
+      {
+        "dtype": "fp16",
+        "m": 16,
+        "k": 2048,
+        "n": 7168,
+        "median_ms": 0.130544,
+        "p90_ms": 0.138592,
+        "tflops": 3.6,
+        "eff_gibs": 211.56
+      },
+      {
+        "dtype": "fp16",
+        "m": 1024,
+        "k": 2048,
+        "n": 7168,
+        "median_ms": 0.41264,
+        "p90_ms": 0.471936,
+        "tflops": 72.86,
+        "eff_gibs": 108.86
+      }
+    ],
+    "cudagraph": {
+      "chain_len": 64,
+      "eager_median_us": 204.11,
+      "graph_median_us": 52.43,
+      "speedup": 3.89
+    }
+  },
+  "determinism_self_test": {
+    "device": "NVIDIA GB10",
+    "torch_version": "2.14.1+cu130",
+    "repeat_0_ulp": true,
+    "repeat_max_ulp": 0,
+    "bf16_mm_batch_invariant_c1_c4_c16": true,
+    "batch_digests": {
+      "1": "9ff4ccf68ac03d15b6bf9a72355373dc716662156cc9726b2159f67e4b4cff4a",
+      "4": "9ff4ccf68ac03d15b6bf9a72355373dc716662156cc9726b2159f67e4b4cff4a",
+      "16": "9ff4ccf68ac03d15b6bf9a72355373dc716662156cc9726b2159f67e4b4cff4a"
+    }
+  },
+  "nvme_idle_sample": {
+    "device": "nvme0n1",
+    "elapsed_s": 2.0001,
+    "reads_completed": 198,
+    "writes_completed": 0,
+    "read_iops": 99.0,
+    "write_iops": 0.0,
+    "read_mib": 1.539,
+    "write_mib": 0.0,
+    "read_mib_s": 0.77,
+    "write_mib_s": 0.0,
+    "read_wait_ms": 15,
+    "write_wait_ms": 0,
+    "avg_read_ms": 0.0758,
+    "avg_write_ms": 0.0,
+    "busy_ms": 10,
+    "weighted_io_ms": 15
+  }
+}
