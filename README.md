@@ -63,7 +63,7 @@ Captured directly from [`results/gb10_sm121_baseline.json`](results/gb10_sm121_b
 
 Using the same unconfounded-control and `/proc/diskstats` NVMe-stall methodology in this repo on `tp3-triangle` (`KV 4.91 GiB`, `dgx-spark-memory-saver 0.4.2`, `TinyERC4`):
 
-- **4-Arm Speculative Decoding Ablation:** A 5,200-line top-2 tree verification stack looked like `+4.01%` against an older baseline, but a 4-arm control proved it was **net negative (`-3.19%` median vs. `TREE=0`)** on top of one 2-file (`+289/-13`) exact per-tile top-2 fix in the MXFP8 DSpark Markov draft head (**`+9.10%` med / `+9.80%` mean** 10-point decode pct-sum at `+3.3–3.7 µs/call`, `0-ULP`). Submitted as [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529).
+- **4-Arm Speculative Decoding Ablation:** A 5,200-line top-2 tree verification stack looked like `+4.01%` (8-point sum) against an older baseline. A 4-arm control showed the real gain was one 2-file (`+289/-13`) MXFP8 per-tile top-2 fix: **`+1.8%–2.4%`** on prose `c1–c4`, **`+0.58%`** 10-pt agg tok/s (`+0.83%` with the 1M Engram cache), `+9.10` unweighted 10-pt pct-sum, at `+3.3–3.7 µs/call`, `0-ULP`. The tree stack was net negative on top of that kernel (`-3.19` median unweighted 8-pt pct-sum vs `TREE=0`). Submitted as [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529).
 - **NVMe Offload Stall Reduction (Gen4 NVMe):** Snapshotting `/proc/diskstats` during decode exposed `~21.4 s`/node of cumulative `nvme0n1` read wait at default auto-sized Engram row cache (`262,144` rows/table). Raising `SPARK_DS41F_ENGRAM_CACHE_ROWS=1048576` (`+0.40 GiB`/rank) cut decode NVMe read wait by **`-80%`** (`~21.4 s → ~4.2 s`/node) and hit **`3,664.6` agg tok/s** (`10/10` points green).
 
 ---
@@ -97,7 +97,7 @@ uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme
 | Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Decline producer-less/consumer-less pipelines in `RoleBasedScheduler` (`#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Match thread index dtype in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` (`#5455`; `18` pass; GB10 `max_abs_diff = 0.0`). |
 | Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Add `"memory"` clobbers to 16 CUDA barrier/fence inline `asm volatile` wrappers in `barrier.h` (SM90+ gated; `5/5` pass on GB10). |
-| Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Exact per-tile top-2 in MXFP8 DSpark Markov draft head (`+9.10%` med / `+9.80%` mean 10-pt decode pct-sum, `0-ULP`). |
+| Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Exact per-tile top-2 in MXFP8 DSpark Markov draft head (`+1.8%–2.4%` prose `c1–c4`, `+0.58%` 10-pt agg tok/s, `+9.10` unweighted pct-sum, `0-ULP`). |
 | Merged Credit | `christopherowen/spark-ds41f` (`36c413a2c`) | `doctor --download` resilience (`#1430`) and TP3 16K prefill enablement (`#1452`). |
 | Issue / RCA | [`christopherowen/Sonar#2`](https://github.com/christopherowen/Sonar/issues/2) | Dual-reasoning SSE hash false positive in `sonar/matrix.py:526-544`. |
 
