@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Ruff lint & format check
+        run: |
+          uv run --with ruff ruff check .
+          uv run --with ruff ruff format --check .
+      - name: Run CPU unit tests
+        run: |
+          PYTHONPATH=. uv run --with pytest pytest -v

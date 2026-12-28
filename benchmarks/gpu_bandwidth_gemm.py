@@ -157,8 +157,7 @@ def bench_cudagraph(warmup: int, iters: int, chain_len: int = 64) -> dict[str, A
 def format_markdown(data: dict[str, Any]) -> str:
     cc = f"SM{data['compute_cap'][0]}{data['compute_cap'][1]}"
     hdr = (
-        f"### {data['device']} ({cc}, PyTorch {data['torch_version']}, "
-        f"CUDA {data['cuda_version']})"
+        f"### {data['device']} ({cc}, PyTorch {data['torch_version']}, CUDA {data['cuda_version']})"
     )
     lines = [
         hdr,

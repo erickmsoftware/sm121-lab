@@ -1,5 +1,7 @@
 # sm121-lab
 
+[![CI](https://github.com/erickmsoftware/sm121-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/erickmsoftware/sm121-lab/actions/workflows/ci.yml)
+
 Reproducible microbenchmarks, NVMe offload stall profiling, and `0-ULP` determinism harnesses for **Blackwell `SM120`/`SM121`** (NVIDIA GB10 / DGX Spark, RTX 50-series) and switchless ConnectX-7 RoCE inference labs.
 
 All numbers below are generated directly from [`results/gb10_sm121_baseline.json`](results/gb10_sm121_baseline.json) on real hardware — no synthetic estimates, no cherry-picked arms.
