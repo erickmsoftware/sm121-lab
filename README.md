@@ -91,6 +91,7 @@ uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme
 
 | Status | Repository / PR | Summary |
 |---|---|---|
+| Open PR | [`flashinfer-ai/flashinfer#11441`](https://github.com/flashinfer-ai/flashinfer/pull/11441) | Sanitize `NaN` scores to `-inf` via branchless `fmaxf` in ragged `sm120_dsa_indexer` `exact_scores` (`#11429`; `152` pytest pass, `7/7` repros fixed, `0` OOB, identical finite SHA-256 on GB10). |
 | Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Decline producer-less/consumer-less pipelines in `RoleBasedScheduler` (`#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Match thread index dtype in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` (`#5455`; `18` pass; GB10 `max_abs_diff = 0.0`). |
 | Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Add `"memory"` clobbers to 16 CUDA barrier/fence inline `asm volatile` wrappers in `barrier.h` (SM90+ gated; `5/5` pass on GB10). |
