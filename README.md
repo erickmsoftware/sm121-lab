@@ -1,6 +1,8 @@
 # sm121-lab
 
 [![CI](https://github.com/erickmsoftware/sm121-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/erickmsoftware/sm121-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
 Reproducible microbenchmarks, NVMe offload stall profiling, and `0-ULP` determinism harnesses for **Blackwell `SM120`/`SM121`** (NVIDIA GB10 / DGX Spark, RTX 50-series) and switchless ConnectX-7 RoCE inference labs.
 
@@ -99,13 +101,13 @@ uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme
 
 | Status | Repository / PR | Summary |
 |---|---|---|
+| **Merged PR** | [`JordiPosthumus/ExamReflex#1`](https://github.com/JordiPosthumus/ExamReflex/pull/1) | Merged + `README.md` contributor credit: PyTorch Boundary-30 DPO KL cache/train parity (`160`/`106`/`138`/`426` pairs) & K2-vs-K3 fix, `TinyERC5` `mm1_` keying (`226` unique rows) & step-120 export, lossless chunked FP32 `log_softmax`. |
 | Open PR | [`sgl-project/sglang#62534`](https://github.com/sgl-project/sglang/pull/62534) | Guard empty and all-masked blocks from `NaN` in SM120 sparse GQA prefill (`12,288 → 0` NaNs, `30/30` byte-exact vs. Triton, `0` spills; independently verified on real SM120 RTX PRO 4000). |
-| Open PR | [`flashinfer-ai/flashinfer#11441`](https://github.com/flashinfer-ai/flashinfer/pull/11441) | Non-finite score & ragged bounds fix in `sm120_dsa_indexer` (`34304eb5`, `#11429`; `397 passed, 8 deselected` on GB10, `REG:168`/`64` `STACK:0`, CodeRabbit Low risk). |
+| Open PR | [`flashinfer-ai/flashinfer#11441`](https://github.com/flashinfer-ai/flashinfer/pull/11441) | Non-finite score & ragged bounds fix in `sm120_dsa_indexer` (`34304eb5`, `#11429`): independently verified on RTX PRO 6000 Blackwell (`sm_120`, CUDA 13.2 & 13.4) with **`405/405` passed** (`397 passed, 8 deselected` on GB10, `REG:168`/`64` `STACK:0`, CodeRabbit Low risk). |
 | Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Decline producer-less/consumer-less pipelines in `RoleBasedScheduler` (`#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Match thread index dtype in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` (`#5455`; `18` pass; GB10 `max_abs_diff = 0.0`). |
 | Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Add `"memory"` clobbers to 16 CUDA barrier/fence inline `asm volatile` wrappers in `barrier.h` (SM90+ gated; `5/5` pass on GB10). |
 | Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Exact per-tile top-2 in MXFP8 DSpark Markov draft head (`+1.8%–2.4%` prose `c1–c4`, `+0.58%` 10-pt agg tok/s, `+9.10` unweighted pct-sum, `0-ULP`). |
-| Open PR | [`JordiPosthumus/ExamReflex#1`](https://github.com/JordiPosthumus/ExamReflex/pull/1) | PyTorch Boundary-30 DPO KL cache/train parity (`160`/`106`/`138`/`426` pairs) & K2-vs-K3 fix, `TinyERC5` `mm1_` keying (`226` unique rows) & step-120 export, lossless chunked FP32 `log_softmax`. |
 | Merged Credit | `christopherowen/spark-ds41f` (`36c413a2c`) | `doctor --download` resilience (`#1430`) and TP3 16K prefill enablement (`#1452`). |
 | Issue / RCA | [`christopherowen/Sonar#2`](https://github.com/christopherowen/Sonar/issues/2) | Dual-reasoning SSE hash false positive in `sonar/matrix.py:526-544`. |
 
