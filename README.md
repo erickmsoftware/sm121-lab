@@ -93,7 +93,7 @@ uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme
 
 ## Companion Flagship Repo
 
-- **[`erickmsoftware/vllm-spark-tp`](https://github.com/erickmsoftware/vllm-spark-tp)** (`v0.3.0`, Apache-2.0) — Zero-fork `vllm.general_plugins` package adding `N=2/3/4` zero-copy ConnectX-7 UMA RDMA collectives (`4.63×` `4 KiB` `TP=3` switchless triangle AllReduce vs. tuned NCCL, `4.30×` `TP=2` vs. `PyNccl`, `0-ULP` rank-identical) and `Flex-TP TP=3/5/6/7` virtual head/MLP padding (verified on real `vllm 0.30.0` across `none`/`fp8`/`modelopt`, `doctor --check-vllm`).
+- **[`erickmsoftware/vllm-spark-tp`](https://github.com/erickmsoftware/vllm-spark-tp)** (`v0.3.0` + merged E2E serving A/B driver [`PR #1`](https://github.com/erickmsoftware/vllm-spark-tp/pull/1), Apache-2.0) — Zero-fork `vllm.general_plugins` package adding `N=2/3/4` zero-copy ConnectX-7 UMA RDMA collectives (`4.63×` `4 KiB` `TP=3` switchless triangle AllReduce vs. tuned NCCL, `4.30×` `TP=2` vs. `PyNccl`, `0-ULP` rank-identical) and `Flex-TP TP=3/5/6/7` virtual head/MLP padding (`206` live GB10 CUDA+UMA+ABI tests + `2/2` real `vllm 0.30.0` `TP=3` `none`/`fp8` integration tests, `doctor --check-vllm`).
 
 ---
 
@@ -102,11 +102,14 @@ uv run python benchmarks/nvme_stall_probe.py --device nvme0n1 --out results/nvme
 | Status | Repository / PR | Summary |
 |---|---|---|
 | **Merged PR** | [`JordiPosthumus/ExamReflex#1`](https://github.com/JordiPosthumus/ExamReflex/pull/1) | Merged + `README.md` contributor credit: PyTorch Boundary-30 DPO KL cache/train parity (`160`/`106`/`138`/`426` pairs) & K2-vs-K3 fix, `TinyERC5` `mm1_` keying (`226` unique rows) & step-120 export, lossless chunked FP32 `log_softmax`. |
+| Open PR | [`vllm-project/vllm#78913`](https://github.com/vllm-project/vllm/pull/78913) | Startup (non-profiling, main + speculator groups) and `FlashInferImpl.forward` warning guard for NVFP4 KV pools exceeding XQA's 32-bit scale-factor page offset limit (`vllm#77946` / `flashinfer#11310`). |
+| Open PR | [`flashinfer-ai/flashinfer#11556`](https://github.com/flashinfer-ai/flashinfer/pull/11556) | SM12x FP8 BMM/MM heuristic preferring `cuBLAS` for large unaligned-`N` weights at `M=3..32` (`#9557`; **`3.28×–4.23×`** on GB10 LM-head shapes, aligned-`N` stays `cutlass_sm12x`, `61` tests pass, CodeRabbit Minimal risk). |
 | Open PR | [`sgl-project/sglang#62534`](https://github.com/sgl-project/sglang/pull/62534) | Guard empty and all-masked blocks from `NaN` in SM120 sparse GQA prefill (`12,288 → 0` NaNs, `30/30` byte-exact vs. Triton, `0` spills; independently verified on real SM120 RTX PRO 4000). |
 | Open PR | [`flashinfer-ai/flashinfer#11441`](https://github.com/flashinfer-ai/flashinfer/pull/11441) | Non-finite score & ragged bounds fix in `sm120_dsa_indexer` (`34304eb5`, `#11429`): independently verified on RTX PRO 6000 Blackwell (`sm_120`, CUDA 13.2 & 13.4) with **`405/405` passed** (`397 passed, 8 deselected` on GB10, `REG:168`/`64` `STACK:0`, CodeRabbit Low risk). |
 | Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Decline producer-less/consumer-less pipelines in `RoleBasedScheduler` (`#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Match thread index dtype in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` (`#5455`; `18` pass; GB10 `max_abs_diff = 0.0`). |
 | Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Add `"memory"` clobbers to 16 CUDA barrier/fence inline `asm volatile` wrappers in `barrier.h` (SM90+ gated; `5/5` pass on GB10). |
+| Open PR | [`christopherowen/spark-ds41f#1541`](https://github.com/christopherowen/spark-ds41f/pull/1541) | ARM64 `dsb sy` drain after `CTRL_ROWS_SEQ` `stlr`, slow-poll `nanosleep` + `fence.acq_rel.sys` + pre-trap `fence.sc.sys` re-check, and diagnostic tag (`#1531`; stdlib `unittest` + ARM64 `gcc -Wall -Wextra` clean, `20,000`-step GB10 stress run `failed=0`). |
 | Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Exact per-tile top-2 in MXFP8 DSpark Markov draft head (`+1.8%–2.4%` prose `c1–c4`, `+0.58%` 10-pt agg tok/s, `+9.10` unweighted pct-sum, `0-ULP`). |
 | Merged Credit | `christopherowen/spark-ds41f` (`36c413a2c`) | `doctor --download` resilience (`#1430`) and TP3 16K prefill enablement (`#1452`). |
 | Issue / RCA | [`christopherowen/Sonar#2`](https://github.com/christopherowen/Sonar/issues/2) | Dual-reasoning SSE hash false positive in `sonar/matrix.py:526-544`. |
