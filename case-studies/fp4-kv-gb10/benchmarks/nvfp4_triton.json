@@ -1,0 +1,146 @@
+{
+  "c1_2k": {
+    "tag": "c1_2k",
+    "concurrency": 1,
+    "avg_prompt_tokens": 2410.7,
+    "output_tokens": 256,
+    "rounds": 3,
+    "output_tok_s": 38.93,
+    "ttft_ms": 424.6,
+    "itl_ms": 24.12
+  },
+  "c4_2k": {
+    "tag": "c4_2k",
+    "concurrency": 4,
+    "avg_prompt_tokens": 2410.4,
+    "output_tokens": 256,
+    "rounds": 2,
+    "output_tok_s": 104.98,
+    "ttft_ms": 1382.5,
+    "itl_ms": 32.75
+  },
+  "c1_32k": {
+    "tag": "c1_32k",
+    "concurrency": 1,
+    "avg_prompt_tokens": 38252,
+    "output_tokens": 128,
+    "rounds": 1,
+    "output_tok_s": 13.32,
+    "ttft_ms": 6477.3,
+    "itl_ms": 24.65
+  },
+  "quality": {
+    "greedy": [
+      "Here is a step-by-step explanation of GPU shared memory bank conflicts and how padding avoids them, using the images we've generated.\n\n### 1. The Problem: Bank Conflicts\n\nGPU shared memory is divided into multiple banks that can be accessed simultaneously. A bank conflict occurs when multiple threads in a warp try to",
+      "\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nThis function first checks if n is",
+      "\n\nThe capital of Japan is Tokyo. The Sumida River runs through Tokyo. The Sumida River is a major river in the Kanto region, flowing through Tokyo and serving as a historical waterway and tourist attraction. It is known for its cherry blossom views and riverside parks. Other rivers in Japan include the Tone",
+      " 188 * x\n\nTo solve the equation \\( 37 \\times 24 - 188 = 188 \\times x \\), we will follow these steps:\n\n1. Calculate \\( 37 \\times 24 \\):\n   \\[\n   3",
+      "\n\nThe correct French translation is: 'Le petit bateau a travers\u00e9 le lac calme \u00e0 l'aube.' This uses the pass\u00e9 compos\u00e9 with the auxiliary 'avoir' (a travers\u00e9) for the completed action of sailing across, 'le petit bateau' for 'the small boat', 'le lac calme' for '",
+      "\n\nThe Fibonacci sequence is defined such that each number is the sum of the two preceding ones. Starting with the base values $F_0 = 0$ and $F_1 = 1$, the subsequent terms are calculated as follows:\n\n$F_2 = F_1 + F_0 = "
+    ],
+    "gsm20_correct": 20,
+    "gsm20_total": 20,
+    "gsm20_details": [
+      {
+        "expected": 49,
+        "pred": 49,
+        "ok": true
+      },
+      {
+        "expected": 34,
+        "pred": 34,
+        "ok": true
+      },
+      {
+        "expected": 355,
+        "pred": 355,
+        "ok": true
+      },
+      {
+        "expected": 42,
+        "pred": 42,
+        "ok": true
+      },
+      {
+        "expected": 15,
+        "pred": 15,
+        "ok": true
+      },
+      {
+        "expected": 52,
+        "pred": 52,
+        "ok": true
+      },
+      {
+        "expected": 82,
+        "pred": 82,
+        "ok": true
+      },
+      {
+        "expected": 348,
+        "pred": 348,
+        "ok": true
+      },
+      {
+        "expected": 72,
+        "pred": 72,
+        "ok": true
+      },
+      {
+        "expected": 28,
+        "pred": 28,
+        "ok": true
+      },
+      {
+        "expected": 520,
+        "pred": 520,
+        "ok": true
+      },
+      {
+        "expected": 90,
+        "pred": 90,
+        "ok": true
+      },
+      {
+        "expected": 260,
+        "pred": 260,
+        "ok": true
+      },
+      {
+        "expected": 22,
+        "pred": 22,
+        "ok": true
+      },
+      {
+        "expected": 30,
+        "pred": 30,
+        "ok": true
+      },
+      {
+        "expected": 14,
+        "pred": 14,
+        "ok": true
+      },
+      {
+        "expected": 36,
+        "pred": 36,
+        "ok": true
+      },
+      {
+        "expected": 28,
+        "pred": 28,
+        "ok": true
+      },
+      {
+        "expected": 26,
+        "pred": 26,
+        "ok": true
+      },
+      {
+        "expected": 36,
+        "pred": 36,
+        "ok": true
+      }
+    ]
+  }
+}

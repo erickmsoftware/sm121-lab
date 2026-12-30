@@ -1,0 +1,66 @@
+{
+  "dataset": "GSM8K test, first 250 problems",
+  "decoding": "greedy",
+  "max_tokens": 512,
+  "configs": {
+    "nvfp4_cake": {
+      "n": 250,
+      "correct": 233,
+      "accuracy": 0.932,
+      "wilson_95": [
+        0.8938,
+        0.9571
+      ],
+      "original_scoring_correct": 229,
+      "truncated_at_max_tokens": 222,
+      "errors": 0
+    },
+    "nvfp4_triton": {
+      "n": 250,
+      "correct": 233,
+      "accuracy": 0.932,
+      "wilson_95": [
+        0.8938,
+        0.9571
+      ],
+      "original_scoring_correct": 231,
+      "truncated_at_max_tokens": 220,
+      "errors": 0
+    },
+    "bf16": {
+      "n": 250,
+      "correct": 237,
+      "accuracy": 0.948,
+      "wilson_95": [
+        0.9131,
+        0.9694
+      ],
+      "original_scoring_correct": 235,
+      "truncated_at_max_tokens": 223,
+      "errors": 0
+    }
+  },
+  "paired": [
+    {
+      "a": "nvfp4_cake",
+      "b": "nvfp4_triton",
+      "a_only_correct": 12,
+      "b_only_correct": 12,
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "a": "nvfp4_cake",
+      "b": "bf16",
+      "a_only_correct": 7,
+      "b_only_correct": 11,
+      "mcnemar_exact_p": 0.4807
+    },
+    {
+      "a": "nvfp4_triton",
+      "b": "bf16",
+      "a_only_correct": 7,
+      "b_only_correct": 11,
+      "mcnemar_exact_p": 0.4807
+    }
+  ]
+}

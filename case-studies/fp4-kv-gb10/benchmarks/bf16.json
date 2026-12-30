@@ -1,0 +1,146 @@
+{
+  "c1_2k": {
+    "tag": "c1_2k",
+    "concurrency": 1,
+    "avg_prompt_tokens": 2410.7,
+    "output_tokens": 256,
+    "rounds": 3,
+    "output_tok_s": 38.7,
+    "ttft_ms": 423.1,
+    "itl_ms": 24.28
+  },
+  "c4_2k": {
+    "tag": "c4_2k",
+    "concurrency": 4,
+    "avg_prompt_tokens": 2410.4,
+    "output_tokens": 256,
+    "rounds": 2,
+    "output_tok_s": 105.71,
+    "ttft_ms": 1392.5,
+    "itl_ms": 32.44
+  },
+  "c1_32k": {
+    "tag": "c1_32k",
+    "concurrency": 1,
+    "avg_prompt_tokens": 38252,
+    "output_tokens": 128,
+    "rounds": 1,
+    "output_tok_s": 13.03,
+    "ttft_ms": 6706.0,
+    "itl_ms": 24.56
+  },
+  "quality": {
+    "greedy": [
+      "\n\nGPU shared memory is divided into banks, and when multiple threads in a warp access different addresses within the same bank simultaneously, a bank conflict occurs, serializing the accesses and reducing performance. Padding the shared memory array (e.g., adding an extra column) changes the stride between rows so that threads accessing the same logical",
+      "\n\nA prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. The function should return False for numbers less than 2. For example, is_prime(2) returns True, is_prime(4) returns False, and is_prime(17) returns",
+      "\n\nThe capital of Japan is Tokyo. The Sumida River runs through Tokyo. The Sumida River is a major river in the Tokyo metropolitan area, flowing through the eastern part of the city and into Tokyo Bay. It is known for its historical significance and scenic views, including the famous cherry blossom trees along its banks.",
+      " 700 - x\n\nFirst, calculate 37 * 24, which equals 888. Then, subtract 188 from 888, resulting in 700. So, the equation becomes 700 = 700 - x. To find",
+      "\n\nThe correct French translation is: 'Le petit bateau a travers\u00e9 le lac calme \u00e0 l'aube.' This translation uses the pass\u00e9 compos\u00e9 ('a travers\u00e9') for the completed action of sailing across, the adjective 'calme' (which is invariable in French, so it does not change for masculine or feminine",
+      "\n\nThe Fibonacci sequence is defined recursively such that each number is the sum of the two preceding ones. Starting with the base cases $F_0 = 0$ and $F_1 = 1$, the subsequent terms are calculated as follows:\n\n$F_2 = F_1 + F_0 ="
+    ],
+    "gsm20_correct": 20,
+    "gsm20_total": 20,
+    "gsm20_details": [
+      {
+        "expected": 49,
+        "pred": 49,
+        "ok": true
+      },
+      {
+        "expected": 34,
+        "pred": 34,
+        "ok": true
+      },
+      {
+        "expected": 355,
+        "pred": 355,
+        "ok": true
+      },
+      {
+        "expected": 42,
+        "pred": 42,
+        "ok": true
+      },
+      {
+        "expected": 15,
+        "pred": 15,
+        "ok": true
+      },
+      {
+        "expected": 52,
+        "pred": 52,
+        "ok": true
+      },
+      {
+        "expected": 82,
+        "pred": 82,
+        "ok": true
+      },
+      {
+        "expected": 348,
+        "pred": 348,
+        "ok": true
+      },
+      {
+        "expected": 72,
+        "pred": 72,
+        "ok": true
+      },
+      {
+        "expected": 28,
+        "pred": 28,
+        "ok": true
+      },
+      {
+        "expected": 520,
+        "pred": 520,
+        "ok": true
+      },
+      {
+        "expected": 90,
+        "pred": 90,
+        "ok": true
+      },
+      {
+        "expected": 260,
+        "pred": 260,
+        "ok": true
+      },
+      {
+        "expected": 22,
+        "pred": 22,
+        "ok": true
+      },
+      {
+        "expected": 30,
+        "pred": 30,
+        "ok": true
+      },
+      {
+        "expected": 14,
+        "pred": 14,
+        "ok": true
+      },
+      {
+        "expected": 36,
+        "pred": 36,
+        "ok": true
+      },
+      {
+        "expected": 28,
+        "pred": 28,
+        "ok": true
+      },
+      {
+        "expected": 26,
+        "pred": 26,
+        "ok": true
+      },
+      {
+        "expected": 36,
+        "pred": 36,
+        "ok": true
+      }
+    ]
+  }
+}

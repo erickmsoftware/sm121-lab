@@ -70,6 +70,10 @@ Using the same unconfounded-control and `/proc/diskstats` NVMe-stall methodology
 
 ---
 
+## Single-GPU Case Study: NVFP4 KV Cache on GB10
+
+- **[NVFP4 KV cache on NVIDIA GB10 with vLLM and FlashInfer](case-studies/fp4-kv-gb10.md)** — Qwen4-35B-A3B with a 4 GiB KV cache: NVFP4 held 2.88× as many tokens as BF16, with the same decode latency. Includes [benchmark data and the GSM8K scoring script](case-studies/fp4-kv-gb10/README.md).
+
 ## Quickstart
 
 ```bash

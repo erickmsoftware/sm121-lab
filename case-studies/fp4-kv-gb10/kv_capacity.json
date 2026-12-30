@@ -1,0 +1,9 @@
+{
+  "kv_cache_budget_bytes": 4294967296,
+  "kv_cache_tokens": {
+    "nvfp4_cake": 532690,
+    "nvfp4_triton": 532690,
+    "fp8": 329451,
+    "bf16": 184692
+  }
+}
